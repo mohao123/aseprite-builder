@@ -80,6 +80,8 @@ jobs:
         shell: bash
         run: |
           git clone --recurse-submodules -j8 https://github.com/aseprite/aseprite --branch ${{ needs.fetch-aseprite-info.outputs.release-tag }}
+      - name: Install unzip
+        run: choco install unzip -y --no-progress
       - name: Install Skia
         working-directory: aseprite
         shell: bash
